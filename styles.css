@@ -1,0 +1,669 @@
+:root{
+
+    --navy:#0b1f33;
+    --blue:#2563a6;
+    --teal:#0f766e;
+    --text:#1f2937;
+    --muted:#64748b;
+    --border:#d9e2ec;
+    --grid:#e5e7eb;
+    --surface:#ffffff;
+    --page:#f5f7fb;
+    --accent-red:#b42318;
+
+}
+
+/* ==================================================
+   Global Health Security Indicators Dashboard
+   Professional BI Theme
+   ================================================== */
+
+html,
+body {
+
+    font-size:16px;
+    line-height:1.55;
+    color:var(--text);
+    background:var(--page);
+
+    font-family:
+        "Segoe UI",
+        Inter,
+        "Source Sans Pro",
+        "Calibri",
+        Arial,
+        sans-serif;
+
+}
+
+
+/* ---------- Navigation ---------- */
+
+.navbar-brand{
+
+    font-size:1.05rem;
+    font-weight:750;
+    color:var(--navy) !important;
+
+}
+
+.navbar-nav .nav-link{
+
+    font-size:.92rem;
+    font-weight:650;
+    color:var(--text) !important;
+
+}
+
+.navbar,
+.quarto-dashboard-header{
+
+    background:var(--surface) !important;
+    border-bottom:1px solid var(--border);
+    box-shadow:0 1px 4px rgba(15,23,42,.05);
+
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link.show,
+.navbar-nav .nav-link:hover{
+
+    color:var(--blue) !important;
+    background:#eff6ff !important;
+
+}
+
+
+/* ---------- Dashboard cards ---------- */
+
+.card{
+
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    box-shadow:0 1px 3px rgba(15,23,42,.06);
+    overflow:hidden;
+
+}
+
+.card-title{
+
+    font-size:1.05rem;
+    font-weight:750;
+    line-height:1.35;
+    color:var(--navy);
+
+}
+
+.quarto-dashboard .card-body{
+
+    padding:.65rem .85rem;
+
+}
+
+.quarto-dashboard .dashboard-page {
+
+    gap:.55rem;
+
+}
+
+
+/* ---------- Value Boxes ---------- */
+
+.value-box,
+.bslib-value-box{
+
+    min-height:82px;
+    background:var(--surface) !important;
+    color:var(--text) !important;
+    border:1px solid var(--border);
+    border-left:5px solid var(--blue);
+    border-radius:8px;
+    box-shadow:0 1px 4px rgba(15,23,42,.08);
+
+}
+
+.value-box.bg-danger,
+.value-box[style*="danger"],
+.bslib-value-box.bg-danger,
+.bslib-value-box[style*="danger"]{
+
+    border-left-color:var(--accent-red);
+
+}
+
+.value-box.bg-success,
+.bslib-value-box.bg-success{
+
+    border-left-color:var(--teal);
+
+}
+
+.value-box-title,
+.bslib-value-box .value-box-title{
+
+    font-size:.78rem;
+    font-weight:750;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--muted) !important;
+
+}
+
+.value-box-value,
+.bslib-value-box .value-box-value{
+
+    font-size:1.5rem;
+    font-weight:760;
+    line-height:1.2;
+    color:var(--navy) !important;
+
+}
+
+.value-box-showcase,
+.bslib-value-box .value-box-showcase{
+
+    font-size:1.55rem;
+    color:var(--blue) !important;
+    opacity:.9;
+
+}
+
+.value-box.bg-danger .value-box-showcase,
+.bslib-value-box.bg-danger .value-box-showcase{
+
+    color:var(--accent-red) !important;
+
+}
+
+.value-box.bg-success .value-box-showcase,
+.bslib-value-box.bg-success .value-box-showcase{
+
+    color:var(--teal) !important;
+
+}
+
+/* Quarto applies Bootstrap bg-* classes to value boxes. These overrides create
+   executive KPI cards similar to modern BI summary tiles. */
+.quarto-dashboard .card.valuebox.bslib-value-box,
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-secondary,
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-primary,
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-success{
+
+    --bs-bg-opacity:1;
+    background:#2563a6 !important;
+    background-color:#2563a6 !important;
+    color:#ffffff !important;
+    border:1px solid rgba(15,23,42,.14) !important;
+    border-radius:8px !important;
+    box-shadow:0 2px 7px rgba(15,23,42,.16) !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-danger{
+
+    --bs-bg-opacity:1;
+    background:#c93a40 !important;
+    background-color:#c93a40 !important;
+    color:#ffffff !important;
+    border:1px solid rgba(15,23,42,.14) !important;
+    border-radius:8px !important;
+    box-shadow:0 2px 7px rgba(15,23,42,.16) !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-primary{
+
+    background:#255d96 !important;
+    background-color:#255d96 !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-success{
+
+    background:#37634f !important;
+    background-color:#37634f !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-warning{
+
+    background:#e3aa16 !important;
+    background-color:#e3aa16 !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-info{
+
+    background:#0f766e !important;
+    background-color:#0f766e !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-secondary{
+
+    background:#37634f !important;
+    background-color:#37634f !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-title,
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-value,
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-showcase,
+.quarto-dashboard .card.valuebox.bslib-value-box p{
+
+    color:#ffffff !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-title{
+
+    color:rgba(255,255,255,.86) !important;
+    font-size:.76rem;
+    font-weight:800;
+    letter-spacing:.03em;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-showcase{
+
+    align-items:center;
+    border:0;
+    border-radius:0;
+    color:#ffffff !important;
+    display:flex;
+    font-size:3rem;
+    height:56px;
+    justify-content:center;
+    margin-left:0;
+    opacity:.95;
+    width:64px;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-danger .value-box-showcase{
+
+    color:#ffffff !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box.bg-success .value-box-showcase{
+
+    color:#ffffff !important;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-value{
+
+    color:#ffffff !important;
+    font-size:1.65rem;
+    font-weight:800;
+    line-height:1.15;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    text-align:right;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-area{
+
+    align-items:flex-end;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-width:0;
+    padding-right:.55rem;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-grid{
+
+    column-gap:.65rem;
+    min-height:78px;
+
+}
+
+
+/* ---------- Narrative text ---------- */
+
+.quarto-dashboard .card-body p{
+
+    font-size:.95rem;
+    line-height:1.45;
+    margin-bottom:.45rem;
+    color:var(--text);
+
+}
+
+.quarto-dashboard .card-body li{
+
+    font-size:.95rem;
+    line-height:1.45;
+
+}
+
+.quarto-dashboard strong{
+
+    font-weight:700;
+    color:var(--navy);
+
+}
+
+
+/* ---------- Headings ---------- */
+
+.quarto-dashboard h2{
+
+    font-size:1.25rem;
+    font-weight:750;
+    margin-bottom:.75rem;
+    color:var(--navy);
+
+}
+
+.quarto-dashboard h3{
+
+    font-size:1.05rem;
+    font-weight:750;
+    margin-bottom:.6rem;
+    color:var(--navy);
+
+}
+
+
+/* ---------- Plotly ---------- */
+
+.plotly-graph-div{
+
+    width:100%!important;
+
+}
+
+.js-plotly-plot .plotly .main-svg{
+
+    border-radius:6px;
+
+}
+
+.modebar{
+
+    transform:scale(1.05);
+    transform-origin:top right;
+    opacity:.65;
+
+}
+
+.modebar:hover{
+
+    opacity:1;
+
+}
+
+/* ---------- Narrative Sections ---------- */
+
+.quarto-dashboard .card-body div[style*="line-height:1.9"]{
+
+    max-width:1180px;
+
+}
+
+
+/* ---------- Data Explorer ---------- */
+
+.explorer-note{
+
+    color:var(--text);
+    max-width:1180px;
+
+}
+
+.explorer-note h3{
+
+    color:var(--navy);
+    font-size:1.55rem;
+    font-weight:800;
+    margin-bottom:.35rem;
+
+}
+
+.explorer-note p{
+
+    color:var(--text);
+    font-size:1.08rem !important;
+    line-height:1.7;
+    margin-bottom:.35rem;
+
+}
+
+.data-explorer{
+
+    color:var(--text);
+    font-family:"Segoe UI", Inter, "Source Sans Pro", Arial, sans-serif;
+
+}
+
+.explorer-toolbar{
+
+    align-items:end;
+    display:grid;
+    gap:1rem;
+    grid-template-columns:1.4fr 180px minmax(240px, .9fr) auto;
+    margin-bottom:1rem;
+
+}
+
+.explorer-control{
+
+    display:flex;
+    flex-direction:column;
+    gap:.25rem;
+
+}
+
+.explorer-control label{
+
+    color:var(--muted);
+    font-size:.86rem;
+    font-weight:750;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+
+}
+
+.explorer-control input,
+.explorer-control select{
+
+    background:#ffffff;
+    border:1px solid var(--border);
+    border-radius:6px;
+    color:var(--text);
+    font-size:1rem;
+    min-height:42px;
+    padding:.45rem .65rem;
+
+}
+
+.explorer-control input:focus,
+.explorer-control select:focus{
+
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(37,99,166,.16);
+    outline:none;
+
+}
+
+#explorer-download{
+
+    background:var(--navy);
+    border:1px solid var(--navy);
+    border-radius:6px;
+    color:#ffffff;
+    font-size:1rem;
+    font-weight:750;
+    min-height:42px;
+    padding:.45rem .85rem;
+
+}
+
+#explorer-download:hover{
+
+    background:#123452;
+
+}
+
+.explorer-meta{
+
+    color:var(--muted);
+    font-size:.98rem;
+    margin-bottom:.65rem;
+
+}
+
+.explorer-table-wrap{
+
+    border:1px solid var(--border);
+    border-radius:8px;
+    max-height:620px;
+    overflow:auto;
+
+}
+
+#explorer-table{
+
+    border-collapse:separate;
+    border-spacing:0;
+    font-size:.98rem;
+    width:100%;
+
+}
+
+#explorer-table thead th{
+
+    background:#f1f5f9;
+    border-bottom:1px solid var(--border);
+    color:var(--navy);
+    cursor:pointer;
+    font-weight:800;
+    padding:.75rem .85rem;
+    position:sticky;
+    text-align:left;
+    top:0;
+    white-space:nowrap;
+    z-index:1;
+
+}
+
+#explorer-table thead th::after{
+
+    color:var(--muted);
+    content:"  sort";
+    font-size:.82rem;
+
+}
+
+#explorer-table tbody td{
+
+    border-bottom:1px solid #eef2f7;
+    color:var(--text);
+    padding:.65rem .85rem;
+
+}
+
+#explorer-table tbody tr:nth-child(even){
+
+    background:#fbfdff;
+
+}
+
+#explorer-table tbody tr:hover{
+
+    background:#eff6ff;
+
+}
+
+#explorer-table td.numeric{
+
+    font-variant-numeric:tabular-nums;
+    text-align:right;
+
+}
+
+.explorer-pagination{
+
+    align-items:center;
+    display:flex;
+    gap:.75rem;
+    justify-content:flex-end;
+    margin-top:.85rem;
+
+}
+
+.explorer-pagination button{
+
+    background:#ffffff;
+    border:1px solid var(--border);
+    border-radius:6px;
+    color:var(--navy);
+    font-weight:700;
+    padding:.4rem .75rem;
+
+}
+
+.explorer-pagination button:disabled{
+
+    color:#94a3b8;
+    cursor:not-allowed;
+    opacity:.6;
+
+}
+
+.explorer-pagination span{
+
+    color:var(--muted);
+    font-size:.95rem;
+
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:992px){
+
+html,
+body{
+
+    font-size:16px;
+
+}
+
+.value-box-value{
+
+    font-size:1.5rem;
+
+}
+
+.quarto-dashboard .card.valuebox.bslib-value-box .value-box-value{
+
+    font-size:1.5rem;
+
+}
+
+.quarto-dashboard .card-body p,
+.quarto-dashboard .card-body li{
+
+    font-size:1.05rem;
+
+}
+
+.explorer-toolbar{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+.quarto-dashboard .card-body{
+
+    font-size:14px !important;
+    line-height:1.45;
+}

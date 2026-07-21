@@ -1,0 +1,6 @@
+project:
+  type: default
+  render:
+    - dashboard.qmd
+  post-render:
+    - powershell -NoProfile -ExecutionPolicy Bypass -File render_dashboard.ps1 -CleanupOnly

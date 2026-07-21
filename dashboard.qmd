@@ -1,0 +1,589 @@
+---
+# General dashboard information: title and project author.
+title: "Global Health Security Indicators Dashboard"
+author: "Mohammad Ahmad Yousef E'diabat"
+
+# Quarto dashboard layout and appearance settings.
+format:
+  dashboard:
+    theme: cosmo
+    orientation: rows
+    scrolling: true
+    ipynb-shell-interactivity: last
+    css: styles.css
+
+# Code execution settings: hide code, warnings, and messages in the final output.
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+  freeze: false
+
+# Specify that the code chunks will run using Python.
+jupyter: python3
+---
+
+```{python}
+#| label: setup
+#| include: false
+#| warning: false
+#| message: false
+
+# Import the prepared functions and objects used to build charts, maps, data, and text panels.
+from dashboard_components import *
+from dashboard_explorer import *
+from dashboard_data import *
+```
+
+# Tuberculosis Burden
+
+## Row {height=11%}
+
+### Average TB Incidence
+
+```{python}
+#| content: valuebox
+#| title: "Average TB Incidence"
+#| icon: activity
+#| color: danger
+#| echo: false
+
+# Display the average tuberculosis incidence rate per 100,000 people in a value box.
+f"{tb.average:,.1f} per 100,000"
+```
+
+### Median TB Incidence
+
+```{python}
+#| content: valuebox
+#| title: "Median TB Incidence"
+#| icon: bar-chart
+#| color: primary
+#| echo: false
+
+# Display the median tuberculosis incidence rate, which is less affected by extreme values than the mean.
+f"{tb.median:,.1f} per 100,000"
+```
+
+### Countries Reported
+
+```{python}
+#| content: valuebox
+#| title: "Countries Reported"
+#| icon: globe
+#| color: success
+#| echo: false
+
+# Display the number of countries available in the tuberculosis dataset.
+f"{tb.country_count}"
+```
+
+## Row {height=11%}
+
+### Latest Available Year
+
+```{python}
+#| content: valuebox
+#| title: "Latest Available Year"
+#| icon: calendar
+#| color: warning
+#| echo: false
+
+# Display the latest available year in the tuberculosis dataset.
+f"{tb.year}"
+```
+
+### Highest TB Incidence
+
+```{python}
+#| content: valuebox
+#| title: "Highest TB Incidence"
+#| icon: arrow-up-circle
+#| color: danger
+#| echo: false
+
+# Display the country with the highest tuberculosis incidence and its indicator value.
+f"{tb.highest_country}: {tb.highest_value:,.1f}"
+```
+
+### Lowest Positive TB Incidence
+
+```{python}
+#| content: valuebox
+#| title: "Lowest Positive TB Incidence"
+#| icon: arrow-down-circle
+#| color: info
+#| echo: false
+
+# Check that a valid value exists before displaying the lowest positive tuberculosis incidence.
+if pd.notna(tb.lowest_value):
+    f"{tb.lowest_country}: {tb.lowest_value:,.1f}"
+else:
+    "Not available"
+```
+
+## Row {height=34%}
+
+### Global Distribution of Tuberculosis Incidence
+
+```{python}
+#| label: tb-map
+#| echo: false
+#| warning: false
+
+# Create a world map showing the distribution of tuberculosis incidence by country.
+display(
+    make_indicator_map(
+        data=tb.latest,
+        value_column="tb_incidence",
+        color_scale=TB_SCALE,
+        value_label="TB incidence per 100,000",
+        hover_format=":,.1f",
+        title=(
+            f"Global TB Incidence per 100,000 Population "
+            f"({tb.year})"
+        ),
+    )
+)
+```
+
+## Row {height=28%}
+
+### Ten Countries With the Highest TB Incidence
+
+```{python}
+#| label: top-tb-countries
+#| echo: false
+#| warning: false
+
+# Create a bar chart for the ten countries with the highest tuberculosis incidence.
+display(
+    make_ranking_bar(
+        data=tb.top,
+        value_column="tb_incidence",
+        color_scale=TB_SCALE,
+        value_label="TB incidence per 100,000",
+        text_format=".0f",
+        hover_template=(
+            "<b>%{y}</b><br>"
+            "TB incidence: %{x:,.1f} per 100,000"
+            "<extra></extra>"
+        ),
+        title=f"Top 10 Countries by TB Incidence ({tb.year})",
+    )
+)
+```
+
+### Ten Countries With the Lowest Positive TB Incidence
+
+```{python}
+#| label: bottom-tb-countries
+#| echo: false
+#| warning: false
+
+# Create a bar chart for the ten countries with the lowest positive tuberculosis incidence values.
+display(
+    make_ranking_bar(
+        data=tb.bottom,
+        value_column="tb_incidence",
+        color_scale=TB_SCALE,
+        value_label="TB incidence per 100,000",
+        text_format=".1f",
+        hover_template=(
+            "<b>%{y}</b><br>"
+            "TB incidence: %{x:,.1f} per 100,000"
+            "<extra></extra>"
+        ),
+        title=(
+            "Bottom 10 Countries by Positive TB Incidence "
+            f"({tb.year})"
+        ),
+    )
+)
+```
+
+## Row {height=16%}
+
+### Key Findings
+
+```{python}
+#| echo: false
+
+# Create a text panel summarizing the key findings for the tuberculosis indicator.
+display(
+    make_text_panel(
+        "Key Findings",
+        [
+            (
+                "The latest tuberculosis dataset covers "
+                f"<b>{tb.country_count}</b> countries in "
+                f"<b>{tb.year}</b>."
+            ),
+            (
+                "The average tuberculosis incidence was "
+                f"<b>{tb.average:,.1f} cases per 100,000 people</b>, "
+                f"while the median was <b>{tb.median:,.1f} cases per 100,000</b>."
+            ),
+            tb.skew_summary,
+            (
+                f"<b>{tb.highest_country}</b> recorded the highest tuberculosis "
+                f"incidence at <b>{tb.highest_value:,.1f} cases per 100,000</b>."
+            ),
+            (
+                "Country-level comparisons remain important because global summary "
+                "statistics can conceal substantial differences in tuberculosis burden."
+            ),
+        ],
+    )
+)
+```
+
+# Health-System Capacity
+
+## Row {height=11%}
+
+### Average Health Expenditure
+
+```{python}
+#| content: valuebox
+#| title: "Average Health Expenditure"
+#| icon: heart-pulse
+#| color: primary
+#| echo: false
+
+# Display the average health expenditure as a percentage of GDP.
+f"{health.average:.2f}% of GDP"
+```
+
+### Median Health Expenditure
+
+```{python}
+#| content: valuebox
+#| title: "Median Health Expenditure"
+#| icon: bar-chart
+#| color: primary
+#| echo: false
+
+# Display the median health expenditure as a percentage of GDP.
+f"{health.median:.2f}% of GDP"
+```
+
+### Countries Reported
+
+```{python}
+#| content: valuebox
+#| title: "Countries Reported"
+#| icon: globe
+#| color: success
+#| echo: false
+
+# Display the number of countries available in the health expenditure dataset.
+f"{health.country_count}"
+```
+
+## Row {height=11%}
+
+### Latest Available Year
+
+```{python}
+#| content: valuebox
+#| title: "Latest Available Year"
+#| icon: calendar
+#| color: warning
+#| echo: false
+
+# Display the latest available year in the health expenditure dataset.
+f"{health.year}"
+```
+
+### Highest Health Expenditure
+
+```{python}
+#| content: valuebox
+#| title: "Highest Health Expenditure"
+#| icon: arrow-up-circle
+#| color: success
+#| echo: false
+
+# Display the country with the highest health expenditure and its percentage value.
+f"{health.highest_country}: {health.highest_value:.2f}%"
+```
+
+### Lowest Positive Health Expenditure
+
+```{python}
+#| content: valuebox
+#| title: "Lowest Positive Health Expenditure"
+#| icon: arrow-down-circle
+#| color: info
+#| echo: false
+
+# Check that a valid value exists before displaying the lowest positive health expenditure.
+if pd.notna(health.lowest_value):
+    (
+        f"{health.lowest_country}: "
+        f"{health.lowest_value:.2f}%"
+    )
+else:
+    "Not available"
+```
+
+## Row {height=34%}
+
+### Global Distribution of Health Expenditure
+
+```{python}
+#| label: health-map
+#| echo: false
+#| warning: false
+
+# Create a world map showing health expenditure as a percentage of GDP.
+display(
+    make_indicator_map(
+        data=health.latest,
+        value_column="health_expenditure",
+        color_scale=HEALTH_SCALE,
+        value_label="Health expenditure (% of GDP)",
+        hover_format=":.2f",
+        title=(
+            "Global Current Health Expenditure as a Share of GDP "
+            f"({health.year})"
+        ),
+    )
+)
+```
+
+## Row {height=28%}
+
+### Ten Countries With the Highest Health Expenditure
+
+```{python}
+#| label: top-health-countries
+#| echo: false
+#| warning: false
+
+# Create a bar chart for the ten countries with the highest health expenditure.
+display(
+    make_ranking_bar(
+        data=health.top,
+        value_column="health_expenditure",
+        color_scale=HEALTH_SCALE,
+        value_label="Health expenditure (% of GDP)",
+        text_format=".2f",
+        hover_template=(
+            "<b>%{y}</b><br>"
+            "Health expenditure: %{x:.2f}% of GDP"
+            "<extra></extra>"
+        ),
+        title=(
+            "Top 10 Countries by Current Health Expenditure "
+            f"({health.year})"
+        ),
+    )
+)
+```
+
+### Ten Countries With the Lowest Positive Health Expenditure
+
+```{python}
+#| label: bottom-health-countries
+#| echo: false
+#| warning: false
+
+# Create a bar chart for the ten countries with the lowest positive health expenditure values.
+display(
+    make_ranking_bar(
+        data=health.bottom,
+        value_column="health_expenditure",
+        color_scale=HEALTH_SCALE,
+        value_label="Health expenditure (% of GDP)",
+        text_format=".2f",
+        hover_template=(
+            "<b>%{y}</b><br>"
+            "Health expenditure: %{x:.2f}% of GDP"
+            "<extra></extra>"
+        ),
+        title=(
+            "Bottom 10 Countries by Positive Health Expenditure "
+            f"({health.year})"
+        ),
+    )
+)
+```
+
+## Row {height=16%}
+
+### Key Findings
+
+```{python}
+#| echo: false
+
+# Create a text panel summarizing the key findings for health expenditure.
+display(
+    make_text_panel(
+        "Key Findings",
+        [
+            (
+                "The latest health-expenditure dataset covers "
+                f"<b>{health.country_count}</b> countries in "
+                f"<b>{health.year}</b>."
+            ),
+            (
+                "Average current health expenditure was "
+                f"<b>{health.average:.2f}% of GDP</b>, while the median was "
+                f"<b>{health.median:.2f}% of GDP</b>."
+            ),
+            (
+                f"<b>{health.highest_country}</b> recorded the highest expenditure "
+                f"at <b>{health.highest_value:.2f}% of GDP</b>."
+            ),
+            (
+                "The variation between countries reflects important differences in "
+                "health-system financing and national resource allocation."
+            ),
+            (
+                "A higher percentage of GDP allocated to health does not necessarily "
+                "indicate better health outcomes or greater health-system efficiency."
+            ),
+        ],
+    )
+)
+```
+
+# Relationship Between Indicators
+
+## Row {height=14%}
+
+### Pearson Correlation
+
+```{python}
+#| content: valuebox
+#| title: "Pearson Correlation"
+#| icon: graph-up
+#| color: success
+#| echo: false
+
+# Display the Pearson correlation coefficient between tuberculosis incidence and health expenditure.
+relationship.correlation_text
+```
+
+### Countries Included
+
+```{python}
+#| content: valuebox
+#| title: "Countries Included"
+#| icon: globe
+#| color: primary
+#| echo: false
+
+# Display the number of countries included in the relationship analysis.
+f"{relationship.country_count}"
+```
+
+### Analysis Year
+
+```{python}
+#| content: valuebox
+#| title: "Analysis Year"
+#| icon: calendar
+#| color: warning
+#| echo: false
+
+# Display the year used for the relationship analysis.
+f"{relationship.year}"
+```
+
+### Relationship Strength
+
+```{python}
+#| content: valuebox
+#| title: "Relationship Strength"
+#| icon: diagram-3
+#| color: success
+#| echo: false
+
+# Display the relationship strength label based on the correlation value.
+relationship.label
+```
+
+## Row {height=62%}
+
+### Tuberculosis Incidence Versus Health Expenditure
+
+```{python}
+#| label: relationship-scatter
+#| echo: false
+#| warning: false
+
+# Create a scatter plot showing the relationship between tuberculosis incidence and health expenditure.
+display(
+    make_relationship_plot(
+        data=relationship.data,
+        analysis_year=relationship.year,
+        country_count=relationship.country_count,
+    )
+)
+```
+
+## Row {height=24%}
+
+### Interpretation
+
+```{python}
+#| echo: false
+
+# Create an interpretation panel explaining the correlation result and the limits of the analysis.
+display(
+    make_text_panel(
+        "Interpretation",
+        [
+            (
+                "The relationship analysis includes "
+                f"<b>{relationship.country_count}</b> countries with valid values "
+                f"for both indicators in <b>{relationship.year}</b>."
+            ),
+            (
+                "The Pearson correlation coefficient is "
+                f"<b>{relationship.correlation_text}</b>, indicating "
+                f"<b>{relationship.interpretation}</b>."
+            ),
+            (
+                "This association is descriptive and should not be interpreted as "
+                "evidence that health expenditure directly causes changes in "
+                "tuberculosis incidence."
+            ),
+            (
+                "Tuberculosis burden is also influenced by poverty, nutrition, "
+                "housing, access to diagnosis and treatment, surveillance quality, "
+                "and broader public-health policies."
+            ),
+        ],
+    )
+)
+```
+
+# Data Explorer
+
+## Row {height=14%}
+
+### About This Data
+
+```{python}
+#| echo: false
+
+# Display an explanatory note describing the data used in the explorer section.
+display(make_explorer_note())
+```
+
+## Row {height=86%}
+
+### Merged Analysis Data
+
+```{python}
+#| echo: false
+#| warning: false
+
+# Display an interactive table of the merged data so values can be explored by country and indicator.
+display(make_data_explorer(df))
+```
